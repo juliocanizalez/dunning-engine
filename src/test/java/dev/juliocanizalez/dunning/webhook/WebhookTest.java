@@ -114,6 +114,20 @@ class WebhookTest extends IntegrationTest {
   }
 
   @Test
+  void processes_the_redelivery_of_an_event_whose_first_handling_failed() throws Exception {
+    var body = failed("evt_1", "inv_1");
+    jdbc.sql("alter table case_transition add constraint outage check (false) not valid").update();
+    try {
+      assertThatThrownBy(() -> deliver(body)).hasRootCauseInstanceOf(java.sql.SQLException.class);
+    } finally {
+      jdbc.sql("alter table case_transition drop constraint outage").update();
+    }
+    assertNothingStored();
+
+    deliver(body).andExpect(jsonPath("$.outcome").value("OPENED"));
+  }
+
+  @Test
   void ignores_a_second_failure_for_an_invoice_that_has_a_case() throws Exception {
     openCase("inv_1");
 
