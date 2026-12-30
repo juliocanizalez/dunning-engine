@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: dunning
+      POSTGRES_PASSWORD: dunning
+      POSTGRES_DB: dunning
+    ports:
+      - "127.0.0.1:5440:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "dunning"]
+      interval: 2s
+      retries: 30
