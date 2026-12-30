@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: dunning-engine
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+  mvc:
+    problemdetails:
+      enabled: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          audiences: dunning-engine
+
+dunning:
+  webhook-secret: ${DUNNING_WEBHOOK_SECRET}
+  retry-delays: 1d,2d,2d,2d
+  poll-interval: 10s
