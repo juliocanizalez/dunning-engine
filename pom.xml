@@ -11,7 +11,7 @@
     <relativePath/>
   </parent>
 
-  <groupId>dev.juliocanizalez</groupId>
+  <groupId>io.github.juliocanizalez</groupId>
   <artifactId>dunning-engine</artifactId>
   <version>0.1.0</version>
   <name>dunning-engine</name>
